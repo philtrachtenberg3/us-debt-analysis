@@ -1,0 +1,18 @@
+# Local tooling
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+
+# Local scratch / drafts
+*.tmp
+/drafts/
