@@ -246,42 +246,48 @@ var cases = [
     idx: "02", name: "Education", status: "critical", wide: true,
     figure: "$1.7T", figureCap: "Outstanding federal student debt. 90+ day delinquency hit 10.3% of balances in Q1 2026, up from 9.6% the quarter before.",
     stats: [["Borrowers currently in default","8.8M"],["Defaulted in 2025 Q4 + 2026 Q1 alone","≈3.6M"],["Discharge in bankruptcy","Nearly never"]],
-    body: "<p>Payments resumed in October 2024 after a four-year pause, and delinquency has climbed every quarter since. The loan is underwritten to an 18-year-old with no income history, priced as if the on-ramp to a high wage still exists, and — unlike a mortgage — mostly can't be discharged or walked away from. College is now an entry fee sized for a labor market that stopped paying for it.</p>",
+    body: "<p>University debt is now at $1.87T, with the average balance around $40k per debt-holding student. A little bit of debt/risk is fine if you're likely to receive a job that will pay enough to pay down the debts and allow you to actually earn. However, college now is a requirement for any 'good job', but you have 100s of people applying for 5 spots in most cases. Insurmountable debt + no way to pay it back is a recipe for a crash. Not to mention payments resumed in October 2024 after a four-year pause, and delinquency has climbed every quarter since. The loan is underwritten to an 18-year-old with no income history, priced as if the on-ramp to a high wage still exists, and — unlike a mortgage — mostly can't be walked away from. College is now an entry fee priced for a labor market that stopped paying for it.</p>",
     tell: "Default counts (not just delinquency), and any move toward mass forgiveness — a fiscal event that would simply move this debt onto the sovereign ledger.",
-    chart: {
-      id: "chart-student-time", title: "Student loan debt, 2006–2026", sub: "$ trillions outstanding, selected years",
-      source: "Federal Reserve / educationdata.org, selected years.",
-      points: [
-        { year: "2006", value: 0.50 },
-        { year: "2009", value: 0.77 },
-        { year: "2019", value: 1.51 },
-        { year: "2024", value: 1.75 },
-        { year: "2026", value: 1.87 }
-      ],
-      opts: { minZero: true, label: "Student loan debt in trillions", format: function(v) { return "$" + v.toFixed(2) + "T"; } }
-    }
+    charts: [
+      {
+        type: "single",
+        id: "chart-student-time", title: "Student loan debt, 2006–2026", sub: "$ trillions outstanding, selected years",
+        source: "Federal Reserve / educationdata.org, selected years.",
+        points: [
+          { year: "2006", value: 0.50 },
+          { year: "2009", value: 0.77 },
+          { year: "2019", value: 1.51 },
+          { year: "2024", value: 1.75 },
+          { year: "2026", value: 1.87 }
+        ],
+        opts: { minZero: true, label: "Student loan debt in trillions", format: function(v) { return "$" + v.toFixed(2) + "T"; } }
+      }
+    ]
   },
   {
     idx: "03", name: "Healthcare", status: "critical", wide: true,
     figure: "18.5%", figureCap: "Share of U.S. GDP spent on healthcare in 2025 — spending is growing faster than the economy that funds it.",
     stats: [["Bankruptcies tied to medical debt/illness","≈2 of 3"],["Initial claim denial rate, 2024","11.8%"],["...up from","10.2%"]],
-    body: "<p>The purest bubble on this list, because there's no asset on the other side of the ledger. A mortgage buys a house; a student loan at least buys a credential. Medical debt buys the absence of dying, from a system with a near-duopoly on pricing and a direct financial incentive to deny the claim after the fact. UnitedHealth's profitability is the tell, not the exception.</p>",
+    body: "<p>Healthcare debt is unlike anything on this list because there's no 'ROI' coming from it - it's just the absense of disease/death. It's a net social good, but the US is closing in on $250B in medical debt, and there's no 'future income increase' to justify any debt. It's just punishing people for receiving healthcare, continuing to charge them years after they received the care. UnitedHealth Group is the 3rd largest company in the US by revenue, and their entire incentive is to collect monthly payments and deny claims to increase profit</p>",
     tell: "Claim denial rate trend, and medical-debt collections volume reported by the credit bureaus.",
-    chart: {
-      id: "chart-health-time", title: "Healthcare spend, 1970–2026", sub: "Share of U.S. GDP, selected years",
-      source: "CMS National Health Expenditure Accounts; Peterson-KFF Health System Tracker.",
-      points: [
-        { year: "1970", value: 7.0 },
-        { year: "1980", value: 8.9 },
-        { year: "1990", value: 12.1 },
-        { year: "2000", value: 13.3 },
-        { year: "2010", value: 17.2 },
-        { year: "2020", value: 19.7 },
-        { year: "2024", value: 18.0 },
-        { year: "2026", value: 18.5 }
-      ],
-      opts: { minZero: false, label: "Healthcare spend as share of GDP", format: function(v) { return v.toFixed(1) + "%"; } }
-    }
+    charts: [
+      {
+        type: "single",
+        id: "chart-health-time", title: "Healthcare spend, 1970–2026", sub: "Share of U.S. GDP, selected years",
+        source: "CMS National Health Expenditure Accounts; Peterson-KFF Health System Tracker.",
+        points: [
+          { year: "1970", value: 7.0 },
+          { year: "1980", value: 8.9 },
+          { year: "1990", value: 12.1 },
+          { year: "2000", value: 13.3 },
+          { year: "2010", value: 17.2 },
+          { year: "2020", value: 19.7 },
+          { year: "2024", value: 18.0 },
+          { year: "2026", value: 18.5 }
+        ],
+        opts: { minZero: false, label: "Healthcare spend as share of GDP", format: function(v) { return v.toFixed(1) + "%"; } }
+      }
+    ]
   },
   {
     idx: "04", name: "Commercial real estate", status: "critical",
@@ -315,16 +321,17 @@ var cases = [
     var statLine = c.stats.map(function(s){
       return '<span>' + s[0] + ' &nbsp;<b>' + s[1] + '</b></span>';
     }).join("");
-    var chartBlock = "";
-    if (c.chart) {
-      chartBlock =
+    var chartBlock = (c.charts || []).map(function(ch) {
+      var innerClass = ch.type === "multi" ? "multi-line-chart" : "line-chart";
+      return (
         '<div class="case-chart">' +
-          '<div class="chart-title">' + c.chart.title + '</div>' +
-          '<div class="chart-sub">' + c.chart.sub + '</div>' +
-          '<div class="chart-scroll"><div class="line-chart" id="' + c.chart.id + '"></div></div>' +
-          '<div class="chart-source">' + c.chart.source + '</div>' +
-        '</div>';
-    }
+          '<div class="chart-title">' + ch.title + '</div>' +
+          '<div class="chart-sub">' + ch.sub + '</div>' +
+          '<div class="chart-scroll"><div class="' + innerClass + '" id="' + ch.id + '"></div></div>' +
+          '<div class="chart-source">' + ch.source + '</div>' +
+        '</div>'
+      );
+    }).join("");
     el.innerHTML =
       '<div class="case-top">' +
         '<div><div class="case-index">CASE ' + c.idx + '</div><div class="case-name">' + c.name + '</div></div>' +
@@ -341,9 +348,9 @@ var cases = [
 
   // charts embedded in case cards render only after their containers exist
   cases.forEach(function(c) {
-    if (c.chart) {
-      renderLineChart(c.chart.id, c.chart.points, c.chart.opts);
-    }
+    (c.charts || []).forEach(function(ch) {
+      renderLineChart(ch.id, ch.points, ch.opts);
+    });
   });
 })();
 
