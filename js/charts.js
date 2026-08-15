@@ -299,9 +299,9 @@ var cases = [
   {
     idx: "05", name: "Auto &amp; consumer credit", status: "elevated",
     figure: "6.9%", figureCap: "Subprime auto loan delinquency rate, early 2026 — the worst reading in 32 years, a record dating to 1994.",
-    stats: [["Total auto debt outstanding","$1.69T"],["Avg. new-car payment","$748–772/mo"],["All auto debt 90+ days delinquent","5.6%, +12% YoY"]],
-    body: "<p>The same shape as student debt — long terms secured against a <strong>depreciating</strong> asset, extended to borrowers whose wages haven't moved. Smaller in dollar terms than the other bubbles here, but the delinquency trend is the sharpest on this list, and it's a real-time read on how stretched the median household already is.</p>",
-    tell: "Whether subprime delinquency keeps climbing past Great-Recession-era levels; credit-card utilization alongside it."
+    stats: [["84-month+ loans, new financing","22.9% (Q1 2026)"],["Avg. new-car payment, Q1 2026","$770/mo, a record"],["Owed on the average trade-in","≈$22,000 (negative equity)"]],
+    body: "<p>The same shape as student debt — long terms secured against a <strong>depreciating</strong> asset, extended to borrowers whose wages haven't moved. But auto debt fails differently than the other bubbles here, and faster. A car loses value from the day it's driven off the lot — there's no 'wait for the market to recover' the way there is with a house. An 84-month loan is mathematically built to keep the borrower underwater for years, and it's not a fringe product anymore: 22.9% of financed new-car purchases in Q1 2026 ran 84 months or longer. The spiral compounds itself — the average trade-in is only 4.3 years old and 'worth' $28,700, but the owner has just $6,700 of real equity in it, meaning roughly $22,000 still owed gets rolled into the next loan. 40.7% of new-car purchases with negative equity are now financed with another 84-month term, extending the hole instead of closing it.</p><p>Once delinquency rises, the mechanism is nastier than housing's: repossession is fast (months, not the year-plus a foreclosure can take), so repossessed cars hit the used market quickly, pushing used-car prices down — which makes every other outstanding loan's collateral worth less relative to its balance, pushing more borrowers underwater and accelerating the next wave of repossessions. And it isn't contained to dealership balance sheets: auto loans are bundled into asset-backed securities bought by bond funds, insurers, and pension portfolios as 'safe' fixed income — auto ABS issuance hit $123B+ in 2025, 34% of the entire U.S. ABS market, while subprime 60-day delinquency already runs five times the prime rate.</p>",
+    tell: "Whether subprime delinquency keeps climbing past Great-Recession-era levels; the 84-month share of new financing; credit-card utilization alongside it."
   },
   {
     idx: "06", name: "Private credit", status: "critical",
@@ -494,7 +494,10 @@ var sourceGroups = [
   ]},
   { title: "Household debt & credit", items: [
     ["New York Fed — Household Debt and Credit Report, Q1 2026", "https://www.newyorkfed.org/newsevents/news/research/2026/20260512"],
-    ["Motley Fool — Subprime Auto Loans, Worst Delinquency in 32 Years", "https://www.fool.com/investing/2026/07/11/subprime-auto-loans-just-hit-their-worst-delinquen/"]
+    ["Motley Fool — Subprime Auto Loans, Worst Delinquency in 32 Years", "https://www.fool.com/investing/2026/07/11/subprime-auto-loans-just-hit-their-worst-delinquen/"],
+    ["CNBC — Share of 7-Year Car Loans Grows as Buyers 'Work Harder to Make the Numbers Fit'", "https://www.cnbc.com/2026/04/14/car-loan-terms.html"],
+    ["The Autopian — $806 Payments. 84-Month Loans. This Is the 2026 Car Market", "https://www.theautopian.com/806-payments-84-month-loans-this-is-the-2026-car-market/"],
+    ["Bankrate — Average Car Payments in 2026", "https://www.bankrate.com/loans/auto-loans/average-monthly-car-payment/"]
   ]},
   { title: "Reserve currency & gold", items: [
     ["Visual Capitalist — Central Banks Now Hold More Gold Than U.S. Treasuries", "https://elements.visualcapitalist.com/central-banks-now-hold-more-gold-than-u-s-treasuries/"],
