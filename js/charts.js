@@ -248,6 +248,19 @@ var cases = [
     stats: [["Borrowers currently in default","8.8M"],["Defaulted in 2025 Q4 + 2026 Q1 alone","≈3.6M"],["Discharge in bankruptcy","Nearly never"]],
     body: "<p>University debt is now at $1.87T, with the average balance around $40k per debt-holding student. A little bit of debt/risk is fine if you're likely to receive a job that will pay enough to pay down the debts and allow you to actually earn. However, college now is a requirement for any 'good job', but you have 100s of people applying for 5 spots in most cases. Insurmountable debt + no way to pay it back is a recipe for a crash. Not to mention payments resumed in October 2024 after a four-year pause, and delinquency has climbed every quarter since. The loan is underwritten to an 18-year-old with no income history, priced as if the on-ramp to a high wage still exists, and, unlike a mortgage, mostly can't be walked away from. College used to be something you could work 20-30 hrs/week at a minimum wage job to invest in your future salary. Now, you're just as likely to make $75k getting a trade skill as you are taking out $100k in debt to work an email job (anecdotally).</p>",
     tell: "Default counts (not just delinquency), and any move toward mass forgiveness — a fiscal event that would simply move this debt onto the sovereign ledger.",
+    players: {
+      major: [
+        ["U.S. Department of Education", "Originates and owns the large majority of the $1.7T in federal loans directly — taxpayers are the ultimate backstop."],
+        ["Nelnet", "Largest federal servicer: $495B+ managed across 14.5M borrowers."],
+        ["MOHELA", "Federal servicer; absorbed much of Navient's book when it exited the business in 2024."],
+        ["Aidvantage (Maximus)", "Absorbed the bulk of Navient's federal servicing portfolio in 2022."]
+      ],
+      crashed: [
+        ["Corinthian Colleges", "For-profit chain sued by the CFPB for predatory \"Genesis loans\"; dissolved in bankruptcy in 2015, leaving a $531M judgment nobody could ever collect."],
+        ["ITT Technical Institute", "Defunct for-profit chain; a 2019 multistate $330M settlement discharged its lending arm's entire loan portfolio for 43,000+ borrowers."],
+        ["Navient", "$1.85B settlement with 39 states (2021) over predatory private lending; forgave $1.7B in loans for ~66,000 borrowers and exited federal loan servicing entirely."]
+      ]
+    },
     charts: [
       {
         type: "single",
@@ -270,6 +283,19 @@ var cases = [
     stats: [["Bankruptcies tied to medical debt/illness","≈2 of 3"],["Initial claim denial rate, 2024","11.8%, up from 10.2%"],["Medical debt in collections / on credit files","$220B (official)"],["Broader estimate incl. hidden debt","≈$500B"]],
     body: "<p>Healthcare debt is unlike anything on this list because there's no 'ROI' coming from it - it's just the absense of disease/death. It's a net social good, but the US is closing in on $250B in medical debt, and there's no 'future income increase' to justify any debt. It's just punishing people for receiving healthcare, continuing to charge them years after they received the care. UnitedHealth Group is the 3rd largest company in the US by revenue, and their entire incentive is to collect monthly payments and deny claims to increase profit. Almost 2 of 3 personal bankruptcies in the US are related to medical debt, a shockingly stupid statistic.</p><p>Then there's a whole underside to healthcare debt collection that we don't see. Debt buyers purchase this debt for 1–10 cents on the dollar (sometimes under a penny for older accounts) because it's not expected to be collected and the collection agency assumes almost no risk. Undue Medical Debt, for example, a nonprofit that buys and forgives medical debt, once acquired a $15 million Texas portfolio for under $60,000. Most of it is debt that was never going to be repaid, and it keeps getting sold and resold for less and less. The debt gets written off by hospitals and sold at a steep loss to collections agencies, who then repackage and resell the debt that doesn't get paid.</p><p>The last interesting thing here is that the \"official\" debt figure in the US is around $250B, but the actual debt figure is closer to double that because so much of healthcare debt gets categorized as something else, like credit card debt or an IOU to a family member. </p>",
     tell: "Claim denial rate trend, and medical-debt collections volume reported by the credit bureaus.",
+    players: {
+      major: [
+        ["UnitedHealth Group", "Nation's largest health insurer; profits directly from claim denials (see above)."],
+        ["Encore Capital Group (Midland Credit Management)", "One of the largest debt buyers in the country; purchases charged-off medical and consumer debt at steep discounts."],
+        ["Portfolio Recovery Associates (PRA Group)", "Major publicly traded debt buyer, same business as Encore."],
+        ["Ensemble Health Partners", "Largest healthcare-focused collections/revenue-cycle manager; oversees $21B in client net revenue."]
+      ],
+      crashed: [
+        ["Steward Health Care", "PE-backed (Cerberus) hospital chain; filed Chapter 11 in May 2024 with $9B+ in liabilities after owners extracted ~$800M via a sale-leaseback deal. A patient died after hospital equipment was repossessed for unpaid bills; five hospitals have since closed."],
+        ["Envision Healthcare", "KKR-owned physician-staffing giant; filed Chapter 11 in May 2023 carrying $7.9B in debt — the highest of any PE-backed healthcare company — after the No Surprises Act killed its surprise-billing business model."],
+        ["Air Methods / American Physician Partners", "Two more PE-owned healthcare operators (air ambulance, physician staffing) that filed bankruptcy the same year under similar debt loads."]
+      ]
+    },
     charts: [
       {
         type: "single",
@@ -332,6 +358,20 @@ var cases = [
         '</div>'
       );
     }).join("");
+    var playersBlock = "";
+    if (c.players) {
+      function rosterCol(label, items) {
+        var rows = items.map(function(it) {
+          return '<div class="roster-item"><b>' + it[0] + '</b><span>' + it[1] + '</span></div>';
+        }).join("");
+        return '<div class="roster-col"><div class="roster-col-label">' + label + '</div><div class="roster-list">' + rows + '</div></div>';
+      }
+      playersBlock =
+        '<div class="roster">' +
+          rosterCol("Major players", c.players.major) +
+          rosterCol("Already crashed", c.players.crashed) +
+        '</div>';
+    }
     el.innerHTML =
       '<div class="case-top">' +
         '<div><div class="case-index">CASE ' + c.idx + '</div><div class="case-name">' + c.name + '</div></div>' +
@@ -341,6 +381,7 @@ var cases = [
       '<div class="case-stats">' + statLine + '</div>' +
       chartBlock +
       '<div class="case-body">' + c.body + '</div>' +
+      playersBlock +
       '<div class="case-tell"><b>The tell</b>' + c.tell + '</div>';
     frag.appendChild(el);
   });
@@ -488,7 +529,11 @@ var sourceGroups = [
     ["EducationData.org — Total U.S. Student Loan Debt by Year", "https://educationdata.org/total-student-loan-debt"],
     ["Peterson-KFF — How Has U.S. Healthcare Spending Changed Over Time?", "https://www.healthsystemtracker.org/chart-collection/u-s-spending-healthcare-changed-time/"],
     ["KFF — The Burden of Medical Debt in the United States", "https://www.kff.org/health-costs/the-burden-of-medical-debt-in-the-united-states/"],
-    ["PBS NewsHour — This Nonprofit Is Buying Americans' Medical Debt So They Don't Have To Pay It", "https://www.pbs.org/newshour/show/this-nonprofit-is-buying-americans-medical-debt-so-they-dont-have-to-pay-it"]
+    ["PBS NewsHour — This Nonprofit Is Buying Americans' Medical Debt So They Don't Have To Pay It", "https://www.pbs.org/newshour/show/this-nonprofit-is-buying-americans-medical-debt-so-they-dont-have-to-pay-it"],
+    ["CFPB — CFPB Wins Default Judgment Against Corinthian Colleges", "https://www.consumerfinance.gov/about-us/newsroom/cfpb-wins-default-judgment-against-corinthian-colleges-for-engaging-in-a-predatory-lending-scheme/"],
+    ["California DOJ — $330 Million Settlement with ITT Tech Lender", "https://oag.ca.gov/news/press-releases/attorney-general-becerra-announces-multistate-330-million-settlement-itt-tech"],
+    ["Private Equity Stakeholder Project — Steward Health Care's Bankruptcy, One Year Later", "https://pestakeholder.org/news/steward-health-cares-bankruptcy-one-year-later/"],
+    ["Healthcare Dive — Envision Healthcare Emerges From Bankruptcy Restructuring", "https://www.healthcaredive.com/news/envision-healthcare-emerges-bankruptcy-restructuring-names-interim-ceo/699006/"]
   ]},
   { title: "Housing & commercial real estate", items: [
     ["NAHB — 2026 Housing Outlook", "https://www.nahb.org/news-and-economics/press-releases/2026/02/2026-housing-outlook-ongoing-challenges-cautious-optimism-and-incremental-gains"],
